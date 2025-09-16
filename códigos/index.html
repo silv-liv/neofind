@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neofind</title>
+  <link rel="stylesheet" href="1.css" />
+</head>
+<body>
+  <main>
+
+
+   <svg width="220" height="60" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo transparente -->
+
+  <!-- Texto Neofind -->
+  <text x="60" y="42" font-family="Arial, sans-serif" font-weight="bold" font-size="36" fill="#00FFF7" style="filter: drop-shadow(0 0 6px #00fff7)">
+    Neo
+  </text>
+  <text x="120" y="42" font-family="Arial, sans-serif" font-weight="bold" font-size="36" fill="#BF00FF" style="filter: drop-shadow(0 0 6px #bf00ff)">
+    find
+  </text>
+
+  <!-- Ícone lupa neon -->
+  <circle cx="25" cy="25" r="18" stroke="#00FFF7" stroke-width="3" style="filter: drop-shadow(0 0 6px #00fff7)" />
+  <line x1="37" y1="37" x2="50" y2="50" stroke="#00FFF7" stroke-width="4" stroke-linecap="round" style="filter: drop-shadow(0 0 6px #00fff7)" />
+</svg>
+
+
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Digite sua busca...">
+      <button onclick="buscar()">🔍</button>
+    </div>
+
+    <div class="buttons-container">
+      <button onclick="buscar()">Buscar</button>
+      <button onclick="sentirSorte()">Me surpreenda</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-location">
+      <span>Brasil</span>
+    </div>
+    <div class="footer-links">
+      <div class="footer-links-left">
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+        <a href="#">Projetos</a>
+      </div>
+      <div class="footer-links-right">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos</a>
+        <a href="#">Ajuda</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  function buscar() {
+    const termo = document.getElementById("searchInput").value.trim();
+
+    // Se estiver vazio, não faz nada
+    if (!termo) return;
+
+    // Detecta comandos especiais
+    if (termo.startsWith("!")) {
+      const [cmd, ...queryArr] = termo.split(" ");
+      const query = encodeURIComponent(queryArr.join(" "));
+
+      switch (cmd) {
+        case "!yt":
+          window.open(`https://www.youtube.com/results?search_query=${query}`, "_blank");
+          break;
+        case "!wiki":
+          window.open(`https://pt.wikipedia.org/wiki/${query}`, "_blank");
+          break;
+        case "!img":
+          window.open(`https://www.google.com/search?tbm=isch&q=${query}`, "_blank");
+          break;
+        case "!gh":
+          window.open(`https://github.com/search?q=${query}`, "_blank");
+          break;
+        case "!ddg":
+          window.open(`https://duckduckgo.com/?q=${query}`, "_blank");
+          break;
+        default:
+          alert("Comando não reconhecido.");
+      }
+
+    } else {
+      // Busca padrão no DuckDuckGo
+      window.open(`https://duckduckgo.com/?q=${encodeURIComponent(termo)}`, "_blank");
+    }
+  }
+
+  function sentirSorte() {
+    window.open("https://neal.fun", "_blank");
+  }
+</script>
+
+</body>
+</html>
